@@ -2852,8 +2852,9 @@
             } catch(e) {}
         }
         async function updateLeaderboard(score) {
-            if (!userId || userId==='offline' || !db) return;
-            try { await addDoc(collection(db, "game_results"), { playerName: state.playerName, name: state.playerName, score: score, userId: userId }); } catch(e){}
+            // Data sudah disimpan di saveGameResultToFirebase(), jangan duplikat
+            // Refresh leaderboard dari Firestore
+            loadLeaderboard();
         }
         function loadLeaderboard() {
             if (!db) return;
